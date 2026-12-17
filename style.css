@@ -1,0 +1,265 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    color: #0f172a;
+    background-color: #f8fafc;
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.navbar-kiri {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+.info-hasil {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.menu a {
+    margin-left: 20px;
+    color: #64748b;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.menu a:hover {
+    color: #4f46e5;
+    border-bottom-color: #4f46e5;
+}
+
+.halaman {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 24px;
+}
+
+.konten {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.konten h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.ringkas {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.caption-katalog {
+    margin: 0 0 14px;
+    font-style: italic;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.form-cari {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.form-cari input {
+    flex: 1 1 160px;
+    padding: 7px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.sidebar {
+    flex: 0 0 240px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.sidebar h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.sidebar h2 + form,
+.sidebar h2 + ul {
+    margin-top: 8px;
+}
+
+.sidebar ul {
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar li a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 5px;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.sidebar li a:hover {
+    background-color: #eef2ff;
+    color: #4f46e5;
+}
+
+.form-sidebar p {
+    margin: 0 0 10px;
+}
+
+.form-sidebar label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-sidebar input,
+.form-sidebar select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #4f46e5;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4338ca;
+}
+
+.form-sidebar button {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.tabel-data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabel-data th,
+.tabel-data td {
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.tabel-data th:nth-child(1), .tabel-data td:nth-child(1) { width: 24%; }
+.tabel-data th:nth-child(2), .tabel-data td:nth-child(2) { width: 22%; }
+.tabel-data th:nth-child(3), .tabel-data td:nth-child(3) { width: 18%; }
+.tabel-data th:nth-child(4), .tabel-data td:nth-child(4) { width: 18%; }
+.tabel-data th:nth-child(5), .tabel-data td:nth-child(5) { width: 18%; }
+
+.tabel-data thead th {
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 600;
+}
+
+.tabel-data tbody tr:hover {
+    background-color: #eef2ff;
+}
+
+.pesan-error {
+    margin: 12px 0 0;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 13px;
+}
+
+.pesan-sukses {
+    margin: 12px 0 0;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-size: 13px;
+}
+
+.kaki {
+    padding: 16px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 16px;
+    }
+
+    .menu a {
+        margin-left: 0;
+        margin-right: 16px;
+    }
+
+    .halaman {
+        flex-direction: column;
+        align-items: stretch;
+        margin: 12px auto;
+        padding: 12px;
+    }
+
+    .konten {
+        flex: none;
+        padding: 16px;
+    }
+
+    .sidebar {
+        flex: none;
+    }
+}
