@@ -1,0 +1,113 @@
+<?php
+require __DIR__ . '/functions.php';
+
+$daftarBuku = getDaftarBuku();
+$pesanError = '';
+$pesanSukses = '';
+$inputForm = [
+    'judul' => '',
+    'penulis' => '',
+    'kategori' => 'Pemrograman',
+    'tahun' => '',
+    'stok' => '',
+];
+
+$cariJudul = $_GET['cari_judul'] ?? '';
+$cariPenulis = $_GET['cari_penulis'] ?? '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $inputForm['judul'] = trim($_POST['judul'] ?? '');
+    $inputForm['penulis'] = trim($_POST['penulis'] ?? '');
+    $inputForm['kategori'] = trim($_POST['kategori'] ?? 'Pemrograman');
+    $inputForm['tahun'] = trim($_POST['tahun'] ?? '');
+    $inputForm['stok'] = trim($_POST['stok'] ?? '');
+
+    if ($inputForm['judul'] === '' || $inputForm['penulis'] === '' || $inputForm['tahun'] === '' || $inputForm['stok'] === '') {
+        $pesanError = 'Semua kolom wajib diisi.';
+    } elseif (!is_numeric($inputForm['tahun']) || !is_numeric($inputForm['stok'])) {
+        $pesanError = 'Tahun dan stok harus berupa angka.';
+    } else {
+        $daftarBuku[] = [
+            'judul' => $inputForm['judul'],
+            'penulis' => $inputForm['penulis'],
+            'kategori' => $inputForm['kategori'],
+            'tahun' => (int) $inputForm['tahun'],
+            'stok' => (int) $inputForm['stok'],
+        ];
+        $pesanSukses = 'Buku ditambahkan: ' . $inputForm['judul'];
+        $inputForm = [
+            'judul' => '',
+            'penulis' => '',
+            'kategori' => 'Pemrograman',
+            'tahun' => '',
+            'stok' => '',
+        ];
+    }
+}
+
+$hasilBuku = cariBuku($daftarBuku, $cariJudul, $cariPenulis);
+$jumlahHasil = count($hasilBuku);
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Perpus Mini - MUHAMMAD BOBY SUDJANA MAHARDIKA TALLASA (252281)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <?php require __DIR__ . '/partials/header.php'; ?>
+
+    <div class="halaman">
+        <main class="konten">
+            <h1>Katalog Buku</h1>
+            <p class="ringkas">Jumlah judul: <?= htmlspecialchars((string) $jumlahHasil) ?> buku.</p>
+            <p class="caption-katalog">Koleksi Perpus Mini</p>
+
+            <form method="GET" action="index.php" class="form-cari">
+                <input type="text" name="cari_judul" placeholder="Cari judul..." value="<?= htmlspecialchars($cariJudul) ?>">
+                <input type="text" name="cari_penulis" placeholder="Cari penulis..." value="<?= htmlspecialchars($cariPenulis) ?>">
+                <button type="submit">Cari</button>
+            </form>
+
+            <table class="tabel-data">
+                <thead>
+                    <tr>
+                        <th scope="col">Judul</th>
+                        <th scope="col">Penulis</th>
+                        <th scope="col">Kategori</th>
+                        <th scope="col">Tahun</th>
+                        <th scope="col">Stok</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (count($hasilBuku) === 0): ?>
+                        <tr>
+                            <td colspan="5">Tidak ada buku yang cocok dengan pencarian.</td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($hasilBuku as $buku): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($buku['judul']) ?></td>
+                                <td><?= htmlspecialchars($buku['penulis']) ?></td>
+                                <td><?= htmlspecialchars($buku['kategori']) ?></td>
+                                <td title="<?= htmlspecialchars(labelTahun((int) $buku['tahun'])) ?>">
+                                    <?= htmlspecialchars((string) $buku['tahun']) ?> (<?= htmlspecialchars(labelTahun((int) $buku['tahun'])) ?>)
+                                </td>
+                                <td><?= htmlspecialchars(statusStok((int) $buku['stok'])) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </main>
+
+        <?php require __DIR__ . '/partials/sidebar.php'; ?>
+    </div>
+
+    <?php require __DIR__ . '/partials/footer.php'; ?>
+
+</body>
+</html>
