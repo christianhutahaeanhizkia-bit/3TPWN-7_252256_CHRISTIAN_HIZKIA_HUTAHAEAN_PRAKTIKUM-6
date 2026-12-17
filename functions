@@ -1,0 +1,85 @@
+<?php
+
+function getDaftarBuku(): array
+{
+    return [
+        [
+            'judul' => 'Clean Code',
+            'penulis' => 'Robert C. Martin',
+            'kategori' => 'Pemrograman',
+            'tahun' => 2008,
+            'stok' => 5,
+        ],
+        [
+            'judul' => 'Laskar Pelangi',
+            'penulis' => 'Andrea Hirata',
+            'kategori' => 'Novel',
+            'tahun' => 2005,
+            'stok' => 4,
+        ],
+        [
+            'judul' => 'Bumi Manusia',
+            'penulis' => 'Pramoedya Ananta Toer',
+            'kategori' => 'Novel',
+            'tahun' => 1980,
+            'stok' => 2,
+        ],
+        [
+            'judul' => 'Sapiens',
+            'penulis' => 'Yuval Noah Harari',
+            'kategori' => 'Sejarah',
+            'tahun' => 2011,
+            'stok' => 3,
+        ],
+        [
+            'judul' => 'Atomic Habits',
+            'penulis' => 'James Clear',
+            'kategori' => 'Pengembangan Diri',
+            'tahun' => 2018,
+            'stok' => 6,
+        ],
+    ];
+}
+
+function labelTahun(int $tahun): string
+{
+    $dekade = intdiv($tahun, 10) * 10;
+    return $dekade . '-an';
+}
+
+function statusStok(int $stok): string
+{
+    $label = $stok <= 3 ? 'Menipis' : 'Tersedia';
+    return $stok . ' · ' . $label;
+}
+
+function cariBuku(array $daftarBuku, string $kataJudul = '', string $kataPenulis = ''): array
+{
+    $kataJudul = strtolower(trim($kataJudul));
+    $kataPenulis = strtolower(trim($kataPenulis));
+
+    if ($kataJudul === '' && $kataPenulis === '') {
+        return $daftarBuku;
+    }
+
+    return array_values(array_filter($daftarBuku, function (array $buku) use ($kataJudul, $kataPenulis): bool {
+        $judulBuku = strtolower($buku['judul']);
+        $penulisBuku = strtolower($buku['penulis']);
+
+        $cocokJudul = $kataJudul === '' || str_contains($judulBuku, $kataJudul);
+        $cocokPenulis = $kataPenulis === '' || str_contains($penulisBuku, $kataPenulis);
+
+        if ($kataJudul !== '' && $kataPenulis !== '') {
+            return $cocokJudul && $cocokPenulis;
+        }
+
+        return ($kataJudul !== '' && str_contains($judulBuku, $kataJudul))
+            || ($kataPenulis !== '' && str_contains($penulisBuku, $kataPenulis))
+            || ($kataJudul !== '' && str_contains($penulisBuku, $kataJudul));
+    }));
+}
+
+function tanggalSekarang(): string
+{
+    return date('d-m-Y');
+}
